@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from workspace_ui import workspace_editor
 
 HERE = Path(__file__).resolve().parent
 COMMIT = '84487b4891cbc0f32d7e30f34cf878c87cb1f414'
@@ -37,5 +38,8 @@ with tempfile.TemporaryDirectory(prefix='codi-drawio-') as directory:
             raise RuntimeError('Missing diagrams.net asset: ' + str(rel))
         dest = target / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(file, dest)
+        if rel.as_posix() == 'js/app.min.js':
+            dest.write_bytes(workspace_editor(file.read_bytes()))
+        else:
+            shutil.copyfile(file, dest)
 print('Prepared pinned diagrams.net assets.')
