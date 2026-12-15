@@ -14,7 +14,19 @@ Existing files require confirmation. The file service checks versions and
 reports conflicts. Each window embeds its own editor. If the file menu
 cannot connect, recovery controls appear above the editor.
 
-## Browser checks for this revision
+## Restoring a minimized window
+
+The editor remembers the center of the canvas when minimized. To check
+this, make the connected boxes above, minimize, restore from the taskbar,
+tile beside Files, maximize and restore. Both labels should remain visible
+when the drawing fits. Run `node --test tests/viewport.test.mjs` for the
+scroll and zoom regression test.
+
+Guest previews on Intel UHD 620 and SwiftShader passed this workflow at
+1366 × 810. Both saved and reopened the diagram and verified the connector
+in the downloaded XML. This workflow works with software rendering.
+
+## Earlier browser checks
 
 Isolated guest sessions in Chromium at 1366 × 810 passed on NVIDIA RTX PRO
 6000 and SwiftShader. Both created a two-step diagram, cancelled replacement,
