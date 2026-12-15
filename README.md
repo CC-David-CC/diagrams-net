@@ -1,15 +1,30 @@
-# diagrams.net
+# Diagram Editor (diagrams.net)
 
-A local diagrams.net editor embedded per window. Use **File → Open from My files…**
-to open a diagram. To upload a `.drawio` document from the computer, use Files
-first. **File → Save** writes the current diagram to My files; **File → Save as…**
-chooses another path. The editor saves diagrams to My files. Existing files require confirmation and the file service checks
-versions; conflicts are reported without silently replacing another copy. The
-two added menu commands integrate with the pinned upstream editor menu; review
-the integration when updating diagrams.net. If the editor menu cannot be
-connected, recovery controls appear above it for opening and saving work.
+Use the General palette to place a rectangle. Double-click it, type a label
+and press Escape. With the rectangle selected, press Shift+Alt+Down to
+create a connected box below it. Double-click its label to rename it.
 
-Anon saves to the temporary workspace in this browser. Signed-in files sync to the account. Double-click a saved file in Files to continue editing it.
+Choose **File → Save as…** and enter a name ending in `.drawio`. Use **File →
+Save** for later edits. Guests use **Open from temporary files…**. Download a
+copy from Files before leaving the tab. Signed-in users open and save in
+**My files**. Double-click a saved diagram in Files to continue editing it.
+To open a diagram from the computer, upload it through Files first.
+
+Existing files require confirmation. The file service checks versions and
+reports conflicts. Each window embeds its own editor. If the file menu
+cannot connect, recovery controls appear above the editor.
+
+## Browser checks for this revision
+
+Isolated guest sessions in Chromium at 1366 × 810 passed on NVIDIA RTX PRO
+6000 and SwiftShader. Both created a two-step diagram, cancelled replacement,
+corrected a filename, saved the document, tiled beside Files, downloaded it
+and reopened it. The file was visible in the original tab and absent from
+a separate guest tab opened independently. Software rendering worked for
+these tasks. This check does not cover duplicated tabs or session recovery.
+
+Signed-in persistence, live deployment, assistive technology, physical touch
+and agent commands still need verification on this revision.
 
 ![Editor after reopening a saved file from WebOS Files](docs/workspace.png)
 
